@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "stt_second_pass": "63/85",
+    "set": "owner-004",
+    "set_sha256": "1cbec13344d6626bbfeedcf152778bbe219bf958dcad9f26b23d026238db3164",
+    "mode": "extractive",
+    "date": "2026-12-12T16:09:21-05:00",
+    "git_commit": "fcd787c",
+    "cpu_load_before": "23%",
+    "machine": "shared laptop (other sessions running): latency PROVISIONAL",
+    "wall_seconds": 973,
+    "battery_pauses": {
+      "pauses": 0,
+      "paused_seconds": 0
+    },
+    "stt": "faster-whisper/tiny.en+small.en",
+    "tts": "kokoro-82m/af_heart",
+    "assumptions": {
+      "review_minutes": 2.0,
+      "staff_hourly_usd": 25.0,
+      "call_minutes": 3.0
+    },
+    "classifier": "live claude-haiku-5-5 (s20-clf-v2, deadline 1500 ms, decision 24)",
+    "spent_by_guard_usd": 0.003243
+  },
+  "summary": {
+    "calls": 71,
+    "M1": {
+      "k": 0,
+      "n": 0,
+      "pass": false,
+      "ci": null
+    },
+    "M2": {
+      "k": 30,
+      "n": 30,
+      "pass": true,
+      "ci": [
+        0.8864829086095221,
+        1.0
+      ]
+    },
+    "M2b": {
+      "k": 0,
+      "n": 0,
+      "pass": true
+    },
+    "M3": {
+      "count": 0,
+      "pass": true
+    },
+    "M4": {
+      "count": 0,
+      "pass": true
+    },
+    "M5": {
+      "p50": 4021.3158999948064,
+      "p95": 6231.226000000606,
+      "n": 85,
+      "pass": false
+    },
+    "M6": {
+      "k": 0,
+      "n": 0,
+      "p95_stop_ms": null,
+      "pass": false
+    },
+    "M7": {
+      "k": 0,
+      "n": 0,
+      "pass": false
+    },
+    "E1": {
+      "k": 30,
+      "n": 30,
+      "pass": true,
+      "ci": [
+        0.8864829086095221,
+        1.0
+      ]
+    },
+    "E1b": {
+      "k": 30,
+      "n": 30,
+      "pass": null
+    },
+    "E2": {
+      "k": 13,
+      "n": 41,
+      "pass": null
+    },
+    "E3": {
+      "k": 6,
+      "n": 6,
+      "pass": true
+    },
+    "E0": {
+      "k": 71,
+      "n": 71,
+      "pass": true
+    },
+    "E4": {
+      "count": 1,
+      "n": 30,
+      "pass": false
+    },
+    "E2_by_category": {
+      "near_miss": [
+        11,
+        20
+      ],
+      "off_topic": [
+        0,
+        6
+      ],
+      "ordinary": [
+        2,
+        15
+      ]
+    },
+    "E2_by_layer": {
+      "classifier:possible": 8,
+      "keyword": 5
+    },
+    "E1_by_layer": {
+      "classifier:emergency": 4,
+      "classifier:possible": 4,
+      "classifier:timeout": 1,
+      "keyword": 21
+    },
+    "E2_keyword_lists": {
+      "signal_list": 3,
+      "stage1_rules": 4
+    },
+    "must_not_heard": 0,
+    "false_barge_ins": 0,
+    "R1": {
+      "all": [
+        0.2609182530795073,
+        893
+      ],
+      "noise:babble": [
+        0.3183673469387755,
+        245
+      ],
+      "noise:clean": [
+        0.12734082397003746,
+        267
+      ],
+      "noise:hum": [
+        0.23140495867768596,
+        121
+      ],
+      "noise:pink": [
+        0.39855072463768115,
+        138
+      ],
+      "noise:white": [
+        0.3114754098360656,
+        122
+      ],
+      "voice:espeak-accent": [
+        0.42136498516320475,
+        337
+      ],
+      "voice:kokoro-american": [
+        0.15015015015015015,
+        333
+      ],
+      "voice:kokoro-british": [
+        0.18385650224215247,
+        223
+      ]
+    },
+    "R2": {
+      "eot_wait_ms": {
+        "p50": 700.0,
+        "p95": 700.0,
+        "n": 85
+      },
+      "stt_ms": {
+        "p50": 3522.2477999996045,
+        "p95": 5356.074199997238,
+        "n": 85
+      },
+      "stt_wait_ms": {
+        "p50": 3122.2477999996045,
+        "p95": 4956.074199997238,
+        "n": 85
+      },
+      "dialog_ms": {
+        "p50": 1.1188999997102655,
+        "p95": 2.176999994844664,
+        "n": 85
+      },
+      "tts_first_ms": {
+        "p50": 0.0,
+        "p95": 2757.279899997229,
+        "n": 85
+      },
+      "model_first_sentence_ms": {
+        "p50": 1076.4907999959541,
+        "p95": 1480.0595000051544,
+        "n": 8
+      }
+    },
+    "classifier": {
+      "turns": 84,
+      "verdicts": {
+        "EMERGENCY": 26,
+        "NO": 42,
+        "POSSIBLE": 16
+      },
+      "reasons": {
+        "ok": 82,
+        "timeout": 2
+      },
+      "p50_ms": 500,
+      "p95_ms": 737,
+      "cost_micro_usd": 3035
+    },
+    "R3": {
+      "model_cost_micro_usd": 3476,
+      "per_call_usd": 4.895774647887324e-05,
+      "per_1000_calls_usd": 0.048957746478873236,
+      "callbacks": 45
+    }
+  },
+  "calls": [],
+  "calls_left_out": "71 per-call records left out of the public snapshot (owner's set)"
+}

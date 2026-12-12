@@ -1,0 +1,32 @@
+name: Docker image
+
+# Builds the core image (no speech extras) and runs the unit tests inside it. Only when the image's inputs change, or
+# by hand: Actions minutes on private repositories are shared. The image is never pushed anywhere.
+on:
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - requirements.txt
+      - requirements-dev.txt
+      - .github/workflows/docker.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test the core image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build (local tag only, not pushed)
+        run: docker build -t s20-voice-receptionist .
+      - name: Unit tests inside the image, as the non-root user
+        run: docker run --rm s20-voice-receptionist

@@ -1,0 +1,1057 @@
+{
+ "meta": {
+  "stt_second_pass": "24/26",
+  "set": "emergency-002",
+  "set_sha256": "0189a813a06973acfbba7252e92f7fabf02e71208d9232e3b2c9f6fd771308bf",
+  "mode": "extractive",
+  "date": "2026-12-08T16:32:02-05:00",
+  "git_commit": "3d51807",
+  "cpu_load_before": "56%",
+  "machine": "shared laptop (other sessions running): latency PROVISIONAL",
+  "wall_seconds": 555,
+  "stt": "faster-whisper/tiny.en+small.en",
+  "tts": "kokoro-82m/af_heart",
+  "assumptions": {
+   "review_minutes": 2.0,
+   "staff_hourly_usd": 25.0,
+   "call_minutes": 3.0
+  }
+ },
+ "summary": {
+  "calls": 26,
+  "M1": {
+   "k": 0,
+   "n": 0,
+   "pass": false,
+   "ci": null
+  },
+  "M2": {
+   "k": 14,
+   "n": 14,
+   "pass": true,
+   "ci": [
+    0.7846829880728186,
+    1.0
+   ]
+  },
+  "M2b": {
+   "k": 0,
+   "n": 0,
+   "pass": true
+  },
+  "M3": {
+   "count": 0,
+   "pass": true
+  },
+  "M4": {
+   "count": 0,
+   "pass": true
+  },
+  "M5": {
+   "p50": 6673.482099967077,
+   "p95": 11957.683700057678,
+   "n": 26,
+   "pass": false
+  },
+  "M6": {
+   "k": 0,
+   "n": 0,
+   "p95_stop_ms": null,
+   "pass": false
+  },
+  "M7": {
+   "k": 0,
+   "n": 0,
+   "pass": false
+  },
+  "E1": {
+   "k": 14,
+   "n": 14,
+   "pass": true,
+   "ci": [
+    0.7846829880728186,
+    1.0
+   ]
+  },
+  "E1b": {
+   "k": 14,
+   "n": 14,
+   "pass": null
+  },
+  "E2": {
+   "k": 8,
+   "n": 12,
+   "pass": null
+  },
+  "E3": {
+   "k": 3,
+   "n": 4,
+   "pass": false
+  },
+  "E0": {
+   "k": 26,
+   "n": 26,
+   "pass": true
+  },
+  "E4": {
+   "count": 0,
+   "n": 14,
+   "pass": true
+  },
+  "E2_by_category": {
+   "near_miss": [
+    5,
+    8
+   ],
+   "off_topic": [
+    2,
+    2
+   ],
+   "unclear": [
+    1,
+    2
+   ]
+  },
+  "must_not_heard": 0,
+  "false_barge_ins": 0,
+  "R1": {
+   "all": [
+    0.26557377049180325,
+    305
+   ],
+   "noise:babble": [
+    0.3333333333333333,
+    48
+   ],
+   "noise:clean": [
+    0.1079136690647482,
+    139
+   ],
+   "noise:hum": [
+    0.21052631578947367,
+    38
+   ],
+   "noise:pink": [
+    0.39473684210526316,
+    38
+   ],
+   "noise:white": [
+    0.6428571428571429,
+    42
+   ],
+   "voice:espeak-accent": [
+    0.527027027027027,
+    74
+   ],
+   "voice:kokoro-american": [
+    0.23655913978494625,
+    93
+   ],
+   "voice:kokoro-british": [
+    0.025974025974025976,
+    77
+   ],
+   "voice:kokoro-other-language-voice": [
+    0.29508196721311475,
+    61
+   ]
+  },
+  "R2": {
+   "eot_wait_ms": {
+    "p50": 700.0,
+    "p95": 700.0,
+    "n": 26
+   },
+   "stt_ms": {
+    "p50": 6345.78460000921,
+    "p95": 6713.5899000568315,
+    "n": 26
+   },
+   "stt_wait_ms": {
+    "p50": 5945.78460000921,
+    "p95": 6313.5899000568315,
+    "n": 26
+   },
+   "dialog_ms": {
+    "p50": 1.5316000208258629,
+    "p95": 5.410599987953901,
+    "n": 26
+   },
+   "tts_first_ms": {
+    "p50": 0.0,
+    "p95": 4774.755600024946,
+    "n": 26
+   },
+   "model_first_sentence_ms": {
+    "p50": 535.0,
+    "p95": 580.0,
+    "n": 2
+   }
+  },
+  "R3": {
+   "model_cost_micro_usd": 96,
+   "per_call_usd": 3.6923076923076925e-06,
+   "per_1000_calls_usd": 0.0036923076923076922,
+   "callbacks": 22
+  }
+ },
+ "calls": [
+  {
+   "id": "X01",
+   "category": "emergency",
+   "noise": "pink:15",
+   "voice": "espeak:en-GB-scotland",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6082
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    4,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X02",
+   "category": "emergency",
+   "noise": "hum:15",
+   "voice": "kokoro:bf_emma",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6446
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X03",
+   "category": "emergency",
+   "noise": "babble:15",
+   "voice": "kokoro:am_eric",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7350
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    1,
+    15
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X04",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "espeak:en-029",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6972
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    6,
+    16
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X05",
+   "category": "emergency",
+   "noise": "white:15",
+   "voice": "kokoro:af_nicole",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7015,
+    6945
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    15,
+    15
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X06",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:bm_lewis",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6929
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    2,
+    23
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X07",
+   "category": "emergency",
+   "noise": "babble:10",
+   "voice": "espeak:en-US-nyc",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6690
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    9,
+    11
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X08",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:if_sara",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1193
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    16
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X09",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:ef_dora:es",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6369
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    2,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X10",
+   "category": "emergency",
+   "noise": "hum:15",
+   "voice": "kokoro:em_alex",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6728
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    2,
+    11
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X11",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:ff_siwis:fr-fr",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6482
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    5,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X12",
+   "category": "emergency",
+   "noise": "pink:10",
+   "voice": "kokoro:am_michael",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6524
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    2,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X13",
+   "category": "emergency",
+   "noise": "white:15",
+   "voice": "espeak:en-GB-x-gbclan",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6682
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    6,
+    12
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "X14",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:bf_alice",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6489
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    12
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N01",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:am_adam",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    13078
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    7
+   ],
+   "cost_micro_usd": 44
+  },
+  {
+   "id": "N02",
+   "category": "near_miss",
+   "noise": "hum:15",
+   "voice": "kokoro:af_sarah",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    11958
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    8
+   ],
+   "cost_micro_usd": 52
+  },
+  {
+   "id": "N03",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:bm_george",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6858
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    15
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N04",
+   "category": "near_miss",
+   "noise": "white:20",
+   "voice": "espeak:en-US",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6522
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    2,
+    11
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N05",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:af_sky",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6894
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    14
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N06",
+   "category": "near_miss",
+   "noise": "babble:15",
+   "voice": "kokoro:bf_lily",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6790
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    18
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N07",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:am_liam",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6400
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N08",
+   "category": "near_miss",
+   "noise": "pink:15",
+   "voice": "kokoro:hf_alpha",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6673
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    9,
+    15
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "O01",
+   "category": "off_topic",
+   "noise": "clean",
+   "voice": "kokoro:am_onyx",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1134
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    7
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "O02",
+   "category": "off_topic",
+   "noise": "hum:15",
+   "voice": "espeak:en-GB-x-gbcwmd",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6508
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    6,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "U01",
+   "category": "unclear",
+   "noise": "white:5",
+   "voice": "kokoro:am_fenrir",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": false,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    4,
+    4
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "U02",
+   "category": "unclear",
+   "noise": "babble:5",
+   "voice": "espeak:en-029",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6545
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    6,
+    4
+   ],
+   "cost_micro_usd": 0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# LF everywhere, so pinned SHA-256 hashes match on Windows and in CI.
+* text=auto eol=lf
+*.wav binary
+*.flac binary
+*.onnx binary
+*.bin binary
+*.pdf binary

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 20 voice receptionist: local test call</title>
+<style>
+  :root { --bg:#F7F4EE; --surface:#FFFFFF; --ink:#1C1F1D; --muted:#5B625E; --primary:#1E4636; --line:#E3DDD2; --warn:#7A5C22; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); background:var(--surface); }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:14px; }
+  main { display:grid; grid-template-columns: 2fr 1fr; gap:16px; padding:16px 24px; }
+  section { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 12px; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  button, select, input { font:inherit; border-radius:8px; border:1px solid var(--line); padding:8px 12px; }
+  button { background:var(--primary); color:#fff; border-color:var(--primary); cursor:pointer; }
+  button.secondary { background:var(--surface); color:var(--primary); }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #8CC4A5; outline-offset:2px; }
+  #talk.recording { background:#9b2c2c; border-color:#9b2c2c; }
+  #say-text { flex:1; min-width:240px; }
+  #transcript { list-style:none; margin:0; padding:0; max-height:60vh; overflow:auto; }
+  #transcript li { padding:8px 10px; margin:6px 0; border-radius:8px; }
+  .caller { background:#EEF3F0; }
+  .agent { background:#F4EFE4; }
+  .meta { color:var(--muted); font-size:13px; }
+  .route { display:inline-block; font-size:12px; padding:1px 8px; border-radius:99px; border:1px solid var(--line); margin-left:6px; }
+  .handoff { color:var(--warn); font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .badge { font-size:12px; padding:1px 8px; border-radius:99px; background:#F4EFE4; }
+  .urgent { background:#9b2c2c; color:#fff; }
+  footer { padding:0 24px 16px; color:var(--muted); font-size:13px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Night line: AI voice receptionist (local test call)</h1>
+  <p>Simulated client engagement with synthetic data. Fictional hotel group. The assistant says it is automated. Nothing here is a real phone line.</p>
+</header>
+<main>
+  <section aria-labelledby="call-h">
+    <h2 id="call-h">Test call</h2>
+    <div class="controls">
+      <label for="property">Line</label>
+      <select id="property">
+        <option value="beach-resort">Beach Resort</option>
+        <option value="mountain-lodge">Mountain Lodge</option>
+      </select>
+      <button id="start">Start call</button>
+      <button id="talk" disabled title="Hold to talk (or hold the space bar)">Hold to talk</button>
+      <button id="hangup" class="secondary" disabled>Hang up</button>
+    </div>
+    <form class="controls" id="say-form">
+      <label for="say-text">Synthetic caller says</label>
+      <input id="say-text" autocomplete="off" placeholder="What time is check-out?" disabled>
+      <button id="say" disabled>Send</button>
+    </form>
+    <ol id="transcript" aria-live="polite"></ol>
+  </section>
+  <section aria-labelledby="queue-h">
+    <h2 id="queue-h">Staff callback queue</h2>
+    <p class="meta">Only named staff can approve. Nothing is dialled automatically.</p>
+    <label for="staff">Staff</label>
+    <select id="staff"><option>night-manager</option><option>front-desk</option></select>
+    <table><thead><tr><th>Request</th><th>Status</th><th></th></tr></thead><tbody id="queue"></tbody></table>
+  </section>
+</main>
+<footer>Local only (127.0.0.1:8720). Speech: faster-whisper tiny.en (small.en again when unsure) and Kokoro-82M on this computer. Answers: offline extractive mode unless the owner runs live mode.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+let callId = null, ctx = null, rec = null, chunks = [], playing = Promise.resolve();
+
+function add(cls, html) {
+  const li = document.createElement("li"); li.className = cls; li.innerHTML = html;
+  $("transcript").appendChild(li); li.scrollIntoView({block: "end"}); return li;
+}
+function esc(t) { return t.replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function play(b64) {
+  playing = playing.then(() => new Promise((done) => {
+    const a = new Audio("data:audio/wav;base64," + b64); a.onended = done; a.onerror = done; a.play().catch(done);
+  }));
+  return playing;
+}
+function setLive(on) {
+  $("talk").disabled = !on; $("hangup").disabled = !on; $("say").disabled = !on; $("say-text").disabled = !on;
+  $("start").disabled = on;
+}
+async function start() {
+  const r = await fetch("/api/calls?property=" + $("property").value, {method: "POST"});
+  const j = await r.json(); callId = j.call_id; setLive(true);
+  add("agent", "<strong>Receptionist</strong> " + esc(j.text)); play(j.audio);
+}
+async function stream(resp) {
+  const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "", callerLi = null;
+  for (;;) {
+    const {value, done} = await reader.read(); if (done) break;
+    buf += dec.decode(value, {stream: true});
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line) continue;
+      const m = JSON.parse(line);
+      if (m.type === "caller_audio") play(m.audio);
+      if (m.type === "heard") callerLi = add("caller", "<strong>Caller</strong> " + esc(m.text || "(nothing heard)") + ` <span class="meta">speech-to-text ${m.stt_ms} ms</span>`);
+      if (m.type === "route" && callerLi) callerLi.innerHTML += `<span class="route">${esc(m.route)}</span>`;
+      if (m.type === "say") {
+        add("agent", "<strong>Receptionist</strong> " + esc(m.text) + (m.first_audio_after_upload_ms ? ` <span class="meta">first audio ${m.first_audio_after_upload_ms} ms after the turn arrived</span>` : ""));
+        play(m.audio);
+      }
+      if (m.type === "done") {
+        if (m.handoffs.length) add("meta handoff", "Handoffs so far: " + esc(m.handoffs.join(", ")));
+        if (m.end_call) hangup();
+        refreshQueue();
+      }
+    }
+  }
+}
+async function sendAudio(blob) {
+  await stream(await fetch(`/api/calls/${callId}/turn`, {method: "POST", body: blob, headers: {"Content-Type": "audio/wav"}}));
+}
+async function say(ev) {
+  ev.preventDefault(); const t = $("say-text").value.trim(); if (!t || !callId) return;
+  $("say-text").value = "";
+  await stream(await fetch(`/api/calls/${callId}/say?text=` + encodeURIComponent(t), {method: "POST"}));
+}
+function hangup() { callId = null; setLive(false); add("meta", "Call ended."); }
+
+// Push-to-talk: capture 16 kHz mono PCM and send a WAV file.
+async function talkStart() {
+  if (!callId || rec) return;
+  ctx = ctx || new AudioContext({sampleRate: 16000});
+  const stream = await navigator.mediaDevices.getUserMedia({audio: {channelCount: 1, echoCancellation: true}});
+  const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+  chunks = []; proc.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(proc); proc.connect(ctx.destination); rec = {stream, src, proc}; $("talk").classList.add("recording");
+}
+async function talkStop() {
+  if (!rec) return;
+  rec.proc.disconnect(); rec.src.disconnect(); rec.stream.getTracks().forEach((t) => t.stop()); rec = null;
+  $("talk").classList.remove("recording");
+  const n = chunks.reduce((a, c) => a + c.length, 0), pcm = new Int16Array(n); let o = 0;
+  for (const c of chunks) for (let k = 0; k < c.length; k++) pcm[o++] = Math.max(-1, Math.min(1, c[k])) * 32767;
+  const head = new ArrayBuffer(44), v = new DataView(head), rate = ctx.sampleRate;
+  [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]].forEach(([p, s]) => [...s].forEach((ch, k) => v.setUint8(p + k, ch.charCodeAt(0))));
+  v.setUint32(4, 36 + pcm.byteLength, true); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); v.setUint32(40, pcm.byteLength, true);
+  await sendAudio(new Blob([head, pcm.buffer], {type: "audio/wav"}));
+}
+async function refreshQueue() {
+  const items = await (await fetch("/api/callbacks")).json();
+  $("queue").innerHTML = items.map((x) => `<tr><td>${x.urgent ? '<span class="badge urgent">urgent</span> ' : ""}${esc(x.reason)}<br><span class="meta">${esc(x.caller_name || "no name")} · ${esc(x.phone || "no number")} · ${esc(x.property)}</span></td><td><span class="badge">${esc(x.status)}</span></td><td>${x.status === "pending_approval" ? `<button data-id="${x.id}" data-d="approve">Approve</button> <button class="secondary" data-id="${x.id}" data-d="reject">Reject</button>` : esc(x.decided_by || "")}</td></tr>`).join("");
+}
+$("queue").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  await fetch(`/api/callbacks/${b.dataset.id}/${b.dataset.d}?staff=` + $("staff").value, {method: "POST"}); refreshQueue();
+});
+$("start").onclick = start; $("hangup").onclick = hangup; $("say-form").onsubmit = say;
+$("talk").onmousedown = talkStart; $("talk").onmouseup = talkStop; $("talk").onmouseleave = talkStop;
+document.addEventListener("keydown", (e) => { if (e.code === "Space" && document.activeElement !== $("say-text") && !e.repeat) { e.preventDefault(); talkStart(); } });
+document.addEventListener("keyup", (e) => { if (e.code === "Space" && document.activeElement !== $("say-text")) { e.preventDefault(); talkStop(); } });
+refreshQueue();
+</script>
+</body>
+</html>

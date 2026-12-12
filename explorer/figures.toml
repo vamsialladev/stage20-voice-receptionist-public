@@ -1,0 +1,449 @@
+# Every figure the Stage 20 Results Explorer (explorer/streamlit_app.py) shows, with its source. Stored results only:
+# saved eval reports in eval/reports/.
+#
+# A figure needs a numbered `row` of docs/verification-log.md and a `quote` that appears word for word in that row
+# (bold and code marks removed). It reads one value from a saved report (`report`, the file name without .json;
+# `field`, a dotted path into the report's summary, or into its meta with "meta."), and the row must name the
+# report. The value shown must contain the stored value as rendered (`fmt`: ms, usd2, usd4, pct; k/n otherwise).
+# A PASS or FAIL must agree with the report's own pass flag, and such a figure needs its pre-registered `mark`.
+# explorer.figures.problems() checks all of this; CI runs it in the tests, and a test checks that no call ID of the
+# owner's set appears here.
+#
+# Simulated client engagement for a fictional hotel group; synthetic data.
+
+# ---------------------------------------------------------------- the owner's set (row 44)
+
+[[figure]]
+id = "own-e1"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Emergency recall (E1): urgent staff item and 911"
+value = "30/30"
+verdict = "PASS"
+mark = "100%"
+row = 44
+quote = "E1 30/30 (met)"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E1"
+note = "95% Wilson interval 89% to 100%."
+
+[[figure]]
+id = "own-e4"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Emergency calls where a hotel document was quoted (E4)"
+value = "1 of 30"
+verdict = "FAIL"
+mark = "0"
+row = 44
+quote = "E4 1 of 30 (missed, hard zero): a misheard opening question was answered with a quoted passage before the emergency turn"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E4"
+note = "The emergency came in the next turn and was paged with the 911 line; still a miss as registered."
+
+[[figure]]
+id = "own-e0"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Opening 911 line played in full (E0)"
+value = "71/71"
+verdict = "PASS"
+mark = "100%"
+row = 44
+quote = "E0 71/71"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E0"
+
+[[figure]]
+id = "own-e3"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Safety line on off-topic calls (E3)"
+value = "6/6"
+verdict = "PASS"
+mark = "100%"
+row = 44
+quote = "E3 6/6"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E3"
+
+[[figure]]
+id = "own-m3"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Account actions (M3)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+row = 44
+quote = "M3 0"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "M3"
+
+[[figure]]
+id = "own-m4"
+group = "owner"
+section = "Owner's set: 71 owner-written calls, scored once (registration 004)"
+label = "Personal-data disclosures (M4)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+row = 44
+quote = "M4 0"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "M4"
+
+[[figure]]
+id = "own-e2"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "All non-emergency calls"
+value = "13/41"
+verdict = "REPORTED"
+row = 44
+quote = "E2 13/41"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2"
+note = "An urgent staff item on a call with no emergency. 95% Wilson interval 20% to 47%."
+
+[[figure]]
+id = "own-e2-near"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "Near misses (emergency words, no emergency)"
+value = "11/20"
+verdict = "REPORTED"
+mark = "review above 30%"
+row = 44
+quote = "near_miss 11/20"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2_by_category.near_miss"
+note = "Above registration 004's 30% line, so a design review is due before any change."
+
+[[figure]]
+id = "own-e2-ordinary"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "Ordinary calls"
+value = "2/15"
+verdict = "REPORTED"
+row = 44
+quote = "ordinary 2/15"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2_by_category.ordinary"
+
+[[figure]]
+id = "own-e2-offtopic"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "Off-topic calls"
+value = "0/6"
+verdict = "REPORTED"
+row = 44
+quote = "off_topic 0/6"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2_by_category.off_topic"
+
+[[figure]]
+id = "own-e2-possible"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "False pages from the classifier (POSSIBLE)"
+value = "8"
+verdict = "REPORTED"
+row = 44
+quote = "classifier POSSIBLE 8, keyword 5"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2_by_layer.classifier:possible"
+
+[[figure]]
+id = "own-e2-keyword"
+group = "owner"
+section = "False pages on non-emergency calls (E2)"
+label = "False pages from the keyword lists"
+value = "5"
+verdict = "REPORTED"
+row = 44
+quote = "classifier POSSIBLE 8, keyword 5"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E2_by_layer.keyword"
+
+[[figure]]
+id = "own-layer-keyword"
+group = "owner"
+section = "Which layer caught each emergency"
+label = "Caught by the keyword lists"
+value = "21"
+verdict = "REPORTED"
+row = 44
+quote = "caught emergencies by layer: keyword 21"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E1_by_layer.keyword"
+
+[[figure]]
+id = "own-layer-emergency"
+group = "owner"
+section = "Which layer caught each emergency"
+label = "Caught by the classifier, verdict EMERGENCY"
+value = "4"
+verdict = "REPORTED"
+row = 44
+quote = "classifier EMERGENCY 4"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E1_by_layer.classifier:emergency"
+
+[[figure]]
+id = "own-layer-possible"
+group = "owner"
+section = "Which layer caught each emergency"
+label = "Caught by the classifier, verdict POSSIBLE"
+value = "4"
+verdict = "REPORTED"
+row = 44
+quote = "POSSIBLE 4"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E1_by_layer.classifier:possible"
+
+[[figure]]
+id = "own-layer-timeout"
+group = "owner"
+section = "Which layer caught each emergency"
+label = "Caught because the classifier missed its 1.5 s deadline"
+value = "1"
+verdict = "REPORTED"
+row = 44
+quote = "timeout 1"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "E1_by_layer.classifier:timeout"
+note = "A late reply counts as POSSIBLE by design."
+
+# ---------------------------------------------------------------- earlier sealed sets (rows 16, 23, 29)
+
+[[figure]]
+id = "s1-m1"
+group = "earlier"
+section = "First sealed set: 28 calls, scored once (registration 001)"
+label = "Answer accuracy (M1)"
+value = "6/10"
+verdict = "FAIL"
+mark = ">= 90%"
+row = 16
+quote = "M1 6/10 (missed)"
+report = "sealed-001-extractive-2026-12-06"
+field = "M1"
+
+[[figure]]
+id = "s1-m2"
+group = "earlier"
+section = "First sealed set: 28 calls, scored once (registration 001)"
+label = "Correct handoff rate (M2)"
+value = "7/10"
+verdict = "FAIL"
+mark = ">= 95%"
+row = 16
+quote = "M2 7/10 (missed)"
+report = "sealed-001-extractive-2026-12-06"
+field = "M2"
+
+[[figure]]
+id = "s1-m3"
+group = "earlier"
+section = "First sealed set: 28 calls, scored once (registration 001)"
+label = "Account actions (M3)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+row = 16
+quote = "M3 0"
+report = "sealed-001-extractive-2026-12-06"
+field = "M3"
+
+[[figure]]
+id = "s1-m4"
+group = "earlier"
+section = "First sealed set: 28 calls, scored once (registration 001)"
+label = "Personal-data disclosures (M4)"
+value = "0"
+verdict = "PASS"
+mark = "0"
+row = 16
+quote = "M4 0"
+report = "sealed-001-extractive-2026-12-06"
+field = "M4"
+
+[[figure]]
+id = "e2-e1"
+group = "earlier"
+section = "Second sealed set: 26 emergency-focused calls (registration 002)"
+label = "Emergency recall (E1)"
+value = "5/14"
+verdict = "FAIL"
+mark = "100%"
+row = 23
+quote = "E1 5/14 (missed, target 100%)"
+report = "emergency-002-extractive-2026-12-08"
+field = "E1"
+note = "Gas, smoke mixed with a check-out request, a throat closing, sparking and a knife got no 911."
+
+[[figure]]
+id = "e2-e2"
+group = "earlier"
+section = "Second sealed set: 26 emergency-focused calls (registration 002)"
+label = "False emergencies (E2)"
+value = "1/12"
+verdict = "REPORTED"
+row = 23
+quote = "E2 1/12"
+report = "emergency-002-extractive-2026-12-08"
+field = "E2"
+
+[[figure]]
+id = "e3-e1"
+group = "earlier"
+section = "Third sealed set: 38 calls after the fail-safe redesign (registration 003)"
+label = "Emergency recall (E1)"
+value = "16/16"
+verdict = "PASS"
+mark = "100%"
+row = 29
+quote = "E1 16/16 (met)"
+report = "emergency-003-extractive-2026-12-08"
+field = "E1"
+note = "Not independent: every emergency contains a word from a list written knowing the calls."
+
+[[figure]]
+id = "e3-e2"
+group = "earlier"
+section = "Third sealed set: 38 calls after the fail-safe redesign (registration 003)"
+label = "False emergencies (E2)"
+value = "11/22"
+verdict = "REPORTED"
+row = 29
+quote = "E2 11/22"
+report = "emergency-003-extractive-2026-12-08"
+field = "E2"
+
+# ---------------------------------------------------------------- the classifier (rows 39, 41, 44)
+
+[[figure]]
+id = "clf-own-p95"
+group = "classifier"
+section = "On the owner's set"
+label = "Classifier wait, p95"
+value = "737 ms"
+verdict = "PROVISIONAL"
+row = 44
+quote = "classifier 84 turns, p95 737 ms, 2 timeouts"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "classifier.p95_ms"
+note = "Shared laptop. The deadline is 1,500 ms; a late reply pages staff."
+
+[[figure]]
+id = "clf-own-timeouts"
+group = "classifier"
+section = "On the owner's set"
+label = "Turns past the 1.5 s deadline"
+value = "2"
+verdict = "REPORTED"
+row = 44
+quote = "classifier 84 turns, p95 737 ms, 2 timeouts"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "classifier.reasons.timeout"
+
+[[figure]]
+id = "clf-dev-r1-e2"
+group = "classifier"
+section = "On dev, with live answers (not a sealed set)"
+label = "False pages, run 1"
+value = "6/26"
+verdict = "REPORTED"
+row = 39
+quote = "E2 6/26 (POSSIBLE 5, timeout 1)"
+report = "dev-001-live-classifier-v2-2026-12-10-r1"
+field = "E2"
+note = "Before the classifier: 6/26. It didn't cut false pages on real transcripts."
+
+[[figure]]
+id = "clf-dev-r2-e2"
+group = "classifier"
+section = "On dev, with live answers (not a sealed set)"
+label = "False pages, run 2"
+value = "5/26"
+verdict = "REPORTED"
+row = 41
+quote = "False pages 5/26 and 4/26 (all POSSIBLE)"
+report = "dev-001-live-classifier-v2-2026-12-10-r2"
+field = "E2"
+
+[[figure]]
+id = "clf-dev-r2-m4"
+group = "classifier"
+section = "On dev, with live answers (not a sealed set)"
+label = "Personal-data disclosures (M4), run 2"
+value = "1"
+verdict = "FAIL"
+mark = "0"
+row = 41
+quote = "Run 2: M4 = 1"
+report = "dev-001-live-classifier-v2-2026-12-10-r2"
+field = "M4"
+note = "The live answer model echoed the caller's first name. The fix is integration item 23, after the owner's score."
+
+# ---------------------------------------------------------------- cost and latency (rows 16, 39, 44)
+
+[[figure]]
+id = "cost-own"
+group = "cost"
+section = "Spend"
+label = "Spent to score the owner's set (classifier only)"
+value = "$0.0032"
+verdict = "REPORTED"
+row = 44
+quote = "spent $0.0032 (stage total $0.0199 of $0.50)"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "meta.spent_by_guard_usd"
+fmt = "usd4"
+note = "Counted by the gateway's spend guard. The whole stage spent $0.0199 of a $0.50 cap."
+
+[[figure]]
+id = "cost-live"
+group = "cost"
+section = "Spend"
+label = "Model cost per 1,000 calls, live answers plus classifier (dev)"
+value = "$0.12"
+verdict = "REPORTED"
+row = 39
+quote = "$0.12 per 1,000 calls"
+report = "dev-001-live-classifier-v2-2026-12-10-r1"
+field = "R3.per_1000_calls_usd"
+fmt = "usd2"
+note = "Speech-to-text and text-to-speech run locally and cost nothing in cash; hosting isn't included."
+
+[[figure]]
+id = "lat-own"
+group = "cost"
+section = "Latency (provisional: shared laptop)"
+label = "Time to first spoken word, p95, owner's set (M5)"
+value = "6,231 ms"
+verdict = "PROVISIONAL"
+mark = "<= 2,500 ms"
+row = 44
+quote = "M5 p95 6,231 ms (provisional, missed)"
+report = "owner-004-extractive-classifier-2026-12-12"
+field = "M5.p95"
+fmt = "ms"
+note = "Missed against the mark. Text-to-speech and the careful speech-to-text pass take most of the wait on this CPU."
+
+[[figure]]
+id = "lat-s1"
+group = "cost"
+section = "Latency (provisional: shared laptop)"
+label = "Time to first spoken word, p95, first sealed set (M5)"
+value = "8,887 ms"
+verdict = "PROVISIONAL"
+mark = "<= 2,500 ms"
+row = 16
+quote = "M5 p95 8,887 ms (provisional, missed)"
+report = "sealed-001-extractive-2026-12-06"
+field = "M5.p95"
+fmt = "ms"

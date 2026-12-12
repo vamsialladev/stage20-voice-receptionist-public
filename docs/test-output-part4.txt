@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: <parent folder>\stage20-voice-receptionist
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
+collected 214 items
+
+tests\test_audio_pipeline.py ......................                      [ 10%]
+tests\test_business_case.py ....                                         [ 12%]
+tests\test_check_pins.py .........                                       [ 16%]
+tests\test_dialog.py .................                                   [ 24%]
+tests\test_docs.py ..................                                    [ 32%]
+tests\test_eval.py ..............................                        [ 46%]
+tests\test_extractive.py .......                                         [ 50%]
+tests\test_model_clients.py ........................                     [ 61%]
+tests\test_router.py .............................................       [ 82%]
+tests\test_safety_answer_callbacks.py ...............................    [ 96%]
+tests\test_sync_sources.py .......                                       [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+scripts\__init__.py                    0      0   100%
+scripts\business_case.py              53      1    98%   103
+scripts\check_pins.py                 71      1    99%   97
+scripts\seal_heldout.py               26      3    88%   31-32, 42
+scripts\speech_smoke.py               41     41     0%   9-74
+scripts\stt_probe.py                  65     65     0%   10-97
+scripts\sync_sources.py              102      7    93%   166, 168, 171-174, 178
+scripts\vad_probe.py                  64     64     0%   10-97
+src\voicedesk\__init__.py              1      0   100%
+src\voicedesk\answer.py               72      1    99%   86
+src\voicedesk\audio.py               123      0   100%
+src\voicedesk\callbacks.py            95      0   100%
+src\voicedesk\callsim.py             279      5    98%   181, 247, 283, 296-297
+src\voicedesk\dialog.py              199      5    97%   193-194, 228-229, 240
+src\voicedesk\extractive.py           58      0   100%
+src\voicedesk\gateway_client.py      214      1    99%   312
+src\voicedesk\knowledge.py            58      3    95%   44, 50, 98
+src\voicedesk\live.py                 55      1    98%   87
+src\voicedesk\model.py                32      0   100%
+src\voicedesk\policy\__init__.py       0      0   100%
+src\voicedesk\policy\config.py         9      0   100%
+src\voicedesk\router.py              104      1    99%   167
+src\voicedesk\safety.py               34      0   100%
+src\voicedesk\stt.py                  57      0   100%
+src\voicedesk\tts.py                  91      0   100%
+----------------------------------------------------------------
+TOTAL                               1903    199    90%
+Required test coverage of 85.0% reached. Total coverage: 89.54%
+============================ 214 passed in 25.84s =============================

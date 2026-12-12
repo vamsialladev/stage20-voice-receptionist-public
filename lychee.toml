@@ -1,0 +1,15 @@
+# Link check (CI job "Link check"). A broken link fails the job.
+exclude = [
+    # This private repository's own github.com pages answer 404 to an anonymous checker.
+    '^https://github\.com/vamsialladev/stage20-voice-receptionist-public(/|$)',
+    # Other private stage repositories, same reason.
+    '^https://github\.com/vamsialladev/stage1[0-9]-',
+    # LinkedIn answers automated checkers with status 999.
+    '^https://www\.linkedin\.com/',
+    '^http://localhost',
+    '^http://127\.0\.0\.1',
+]
+max_retries = 2
+timeout = 20
+accept = ["200..=299", "429"]
+no_progress = true
