@@ -27,6 +27,8 @@ models/
 *.mp3
 *.ogg
 *.mp4
+# the published demo video is the one tracked MP4 (exported to the public snapshot)
+!docs/video/demo-ai-voice.mp4
 *.webm
 docs/video/draft/
 

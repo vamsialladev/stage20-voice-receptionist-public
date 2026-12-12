@@ -24,6 +24,11 @@ account.
 > until the owner clears it.
 
 <!-- DEMO-VIDEO -->
+<!-- AI-NARRATED-DEMO:START -->
+<a href="https://vamsialla.com/projects/voice-receptionist.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 20 Voice Receptionist Results Explorer showing the owner's sealed set scored once (emergency recall 30 of 30, one emergency call with a quoted document, a missed hard zero, and near-miss false pages 11 of 20), a Source popover quoting its log row, the earlier sealed sets, the name echo on dev, the spend and the provisional latency, under a not-ready-for-deployment banner" width="720"></a>
+
+**Demo video (1:50, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/voice-receptionist.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+<!-- AI-NARRATED-DEMO:END -->
 
 **Results Explorer:** a read-only page of the stored results, each figure with a Source button that quotes its
 verification-log row and names its report and commit (`explorer/streamlit_app.py`; no model, no key, no speech).
