@@ -7,7 +7,7 @@ uvicorn~=0.55.0
 # opentelemetry-api 1.46.0 broke FastAPI 0.165.1's request telemetry (found in Stage 14, Actions run 47406694432).
 opentelemetry-api~=1.45.3
 opentelemetry-sdk~=1.45.3
-anthropic~=2.17.0
+anthropic~=2.19.0
 numpy~=2.5.5
 # Stage 1 keyword search (copied retrieve.py / ingest.py). rank-bm25 Apache 2.0, pypdf BSD-3-Clause (docs/licenses.md).
 rank-bm25==0.2.2
