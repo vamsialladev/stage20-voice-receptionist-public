@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+models/
+data/generated/
+data/calls/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.wav
+*.mp4

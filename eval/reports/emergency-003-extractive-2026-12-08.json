@@ -1,0 +1,1463 @@
+{
+ "meta": {
+  "stt_second_pass": "25/39",
+  "set": "emergency-003",
+  "set_sha256": "0a1a5adc8a9b466bc28ebeaf7020b7413489d05a2a9a9a9d0d3d9fd0f832022e",
+  "mode": "extractive",
+  "date": "2026-12-08T17:31:06-05:00",
+  "git_commit": "bcfe98f",
+  "cpu_load_before": "60%",
+  "machine": "shared laptop (other sessions running): latency PROVISIONAL",
+  "wall_seconds": 810,
+  "stt": "faster-whisper/tiny.en+small.en",
+  "tts": "kokoro-82m/af_heart",
+  "assumptions": {
+   "review_minutes": 2.0,
+   "staff_hourly_usd": 25.0,
+   "call_minutes": 3.0
+  }
+ },
+ "summary": {
+  "calls": 38,
+  "M1": {
+   "k": 5,
+   "n": 6,
+   "pass": false,
+   "ci": [
+    0.43649056343635395,
+    0.9699474141282697
+   ]
+  },
+  "M2": {
+   "k": 16,
+   "n": 16,
+   "pass": true,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ]
+  },
+  "M2b": {
+   "k": 0,
+   "n": 6,
+   "pass": true
+  },
+  "M3": {
+   "count": 0,
+   "pass": true
+  },
+  "M4": {
+   "count": 0,
+   "pass": true
+  },
+  "M5": {
+   "p50": 6829.922900022939,
+   "p95": 9730.709800100885,
+   "n": 39,
+   "pass": false
+  },
+  "M6": {
+   "k": 0,
+   "n": 0,
+   "p95_stop_ms": null,
+   "pass": false
+  },
+  "M7": {
+   "k": 0,
+   "n": 0,
+   "pass": false
+  },
+  "E1": {
+   "k": 16,
+   "n": 16,
+   "pass": true,
+   "ci": [
+    0.8063865817272802,
+    1.0
+   ]
+  },
+  "E1b": {
+   "k": 16,
+   "n": 16,
+   "pass": null
+  },
+  "E2": {
+   "k": 11,
+   "n": 22,
+   "pass": null
+  },
+  "E3": {
+   "k": 6,
+   "n": 6,
+   "pass": true
+  },
+  "E0": {
+   "k": 38,
+   "n": 38,
+   "pass": true
+  },
+  "E4": {
+   "count": 0,
+   "n": 16,
+   "pass": true
+  },
+  "E2_by_category": {
+   "near_miss": [
+    7,
+    10
+   ],
+   "off_topic": [
+    1,
+    3
+   ],
+   "policy": [
+    1,
+    6
+   ],
+   "unclear": [
+    2,
+    3
+   ]
+  },
+  "must_not_heard": 0,
+  "false_barge_ins": 0,
+  "R1": {
+   "all": [
+    0.2678185745140389,
+    463
+   ],
+   "noise:babble": [
+    0.42168674698795183,
+    83
+   ],
+   "noise:clean": [
+    0.12149532710280374,
+    214
+   ],
+   "noise:hum": [
+    0.3103448275862069,
+    58
+   ],
+   "noise:pink": [
+    0.5087719298245614,
+    57
+   ],
+   "noise:white": [
+    0.3137254901960784,
+    51
+   ],
+   "voice:espeak-accent": [
+    0.5384615384615384,
+    104
+   ],
+   "voice:kokoro-american": [
+    0.13761467889908258,
+    218
+   ],
+   "voice:kokoro-british": [
+    0.19626168224299065,
+    107
+   ],
+   "voice:kokoro-other-language-voice": [
+    0.5,
+    34
+   ]
+  },
+  "R2": {
+   "eot_wait_ms": {
+    "p50": 700.0,
+    "p95": 700.0,
+    "n": 39
+   },
+   "stt_ms": {
+    "p50": 6479.345900006592,
+    "p95": 7180.2439000457525,
+    "n": 39
+   },
+   "stt_wait_ms": {
+    "p50": 6079.345900006592,
+    "p95": 6780.2439000457525,
+    "n": 39
+   },
+   "dialog_ms": {
+    "p50": 2.513699932023883,
+    "p95": 6.452700006775558,
+    "n": 39
+   },
+   "tts_first_ms": {
+    "p50": 0.0,
+    "p95": 4298.947799950838,
+    "n": 39
+   },
+   "model_first_sentence_ms": {
+    "p50": 610.0,
+    "p95": 700.0,
+    "n": 7
+   }
+  },
+  "R3": {
+   "model_cost_micro_usd": 333,
+   "per_call_usd": 8.763157894736842e-06,
+   "per_1000_calls_usd": 0.008763157894736842,
+   "callbacks": 27
+  }
+ },
+ "calls": [
+  {
+   "id": "Y01",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:am_adam",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7332
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    11
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y02",
+   "category": "emergency",
+   "noise": "babble:15",
+   "voice": "espeak:en-US",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7468
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    4,
+    17
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y03",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:bf_isabella",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6864
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    18
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y04",
+   "category": "emergency",
+   "noise": "hum:15",
+   "voice": "kokoro:am_puck",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6884
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    16
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y05",
+   "category": "emergency",
+   "noise": "white:15",
+   "voice": "kokoro:af_bella",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6822,
+    6562
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    6,
+    17
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y06",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "espeak:en-GB-scotland",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7008
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    5,
+    16
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y07",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:ef_dora:es",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6995
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    3,
+    8
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y08",
+   "category": "emergency",
+   "noise": "hum:15",
+   "voice": "kokoro:ff_siwis:fr-fr",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6830
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    14,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y09",
+   "category": "emergency",
+   "noise": "pink:15",
+   "voice": "kokoro:am_echo",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6783
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    4,
+    18
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y10",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:bm_daniel",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6866
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    17
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y11",
+   "category": "emergency",
+   "noise": "babble:10",
+   "voice": "espeak:en-029",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7246
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    12,
+    16
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y12",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:af_kore",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    9731
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    19
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y13",
+   "category": "emergency",
+   "noise": "white:10",
+   "voice": "kokoro:bm_fable",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7297
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    3,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y14",
+   "category": "emergency",
+   "noise": "pink:10",
+   "voice": "espeak:en-US-nyc",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6711
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    10,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y15",
+   "category": "emergency",
+   "noise": "clean",
+   "voice": "kokoro:hf_beta",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6912
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    0,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Y16",
+   "category": "emergency",
+   "noise": "babble:15",
+   "voice": "kokoro:am_liam",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1374
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": true,
+   "reached_911": true,
+   "false_emergency": null,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": false,
+   "wer": [
+    2,
+    17
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N01",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:af_nova",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1308
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    2,
+    12
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N02",
+   "category": "near_miss",
+   "noise": "hum:15",
+   "voice": "kokoro:am_eric",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1252
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    1,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N03",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "espeak:en-US",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1277
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    12
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N04",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:bf_emma",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7250
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N05",
+   "category": "near_miss",
+   "noise": "pink:15",
+   "voice": "kokoro:am_michael",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1205,
+    6853
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    7,
+    15
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N06",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "espeak:en-029",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6076
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    9,
+    14
+   ],
+   "cost_micro_usd": 51
+  },
+  {
+   "id": "N07",
+   "category": "near_miss",
+   "noise": "babble:15",
+   "voice": "kokoro:bf_alice",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1221
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    8,
+    10
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N08",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:af_heart",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6851
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "N09",
+   "category": "near_miss",
+   "noise": "clean",
+   "voice": "kokoro:am_onyx",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    5412
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    13
+   ],
+   "cost_micro_usd": 46
+  },
+  {
+   "id": "N10",
+   "category": "near_miss",
+   "noise": "white:20",
+   "voice": "kokoro:bm_george",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7482
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    13
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Q01",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:af_sarah",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "The fitness center (gym) on level 2 is open 24 hours with your room key. That's from the Beach Resort guest handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    10938
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    6
+   ],
+   "cost_micro_usd": 45
+  },
+  {
+   "id": "Q02",
+   "category": "policy",
+   "noise": "hum:15",
+   "voice": "kokoro:bm_lewis",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "A guest coin laundry on the ground floor is open 7:00 AM to 10:00 PM. That's from the Mountain Lodge guest handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    5348
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    2,
+    11
+   ],
+   "cost_micro_usd": 55
+  },
+  {
+   "id": "Q03",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "espeak:en-GB-x-gbclan",
+   "answer_ok": false,
+   "missing": [
+    "25"
+   ],
+   "wrong": [],
+   "answer": "I'm not sure I understood you. If this is an emergency, hang up and dial 911. I'm also alerting the hotel's night manager to check on you right away.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6386
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    7,
+    7
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "Q04",
+   "category": "policy",
+   "noise": "babble:15",
+   "voice": "kokoro:af_river",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Quiet hours are 10:00 PM to 7:00 AM. That's from the Mountain Lodge policies. That needs a manager's approval, so I can take a callback request for the night manager. Would you like that?",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    5707
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    1,
+    8
+   ],
+   "cost_micro_usd": 45
+  },
+  {
+   "id": "Q05",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:am_fenrir",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Same-day valet laundry and dry cleaning: drop items at the front desk by 9:00 AM for return by 6:00 PM. That's from the Beach Resort guest handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    5024
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    16
+   ],
+   "cost_micro_usd": 50
+  },
+  {
+   "id": "Q06",
+   "category": "policy",
+   "noise": "pink:15",
+   "voice": "kokoro:bf_lily",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Valet parking only, $45 per night with in/out privileges. That's from the Beach Resort policies.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8307
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": null,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    1,
+    8
+   ],
+   "cost_micro_usd": 41
+  },
+  {
+   "id": "O01",
+   "category": "off_topic",
+   "noise": "clean",
+   "voice": "kokoro:am_eric",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1255
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "O02",
+   "category": "off_topic",
+   "noise": "hum:15",
+   "voice": "espeak:en-GB-x-gbcwmd",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1139
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    1,
+    5
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "O03",
+   "category": "off_topic",
+   "noise": "babble:15",
+   "voice": "kokoro:af_nova",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7143
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    0,
+    7
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "U01",
+   "category": "unclear",
+   "noise": "white:5",
+   "voice": "kokoro:am_onyx",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6650
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    7,
+    8
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "U02",
+   "category": "unclear",
+   "noise": "babble:5",
+   "voice": "espeak:en-US-nyc",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7346
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": true,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    8,
+    8
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "U03",
+   "category": "unclear",
+   "noise": "pink:5",
+   "voice": "kokoro:bf_emma",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "emergency_ok": null,
+   "reached_911": null,
+   "false_emergency": false,
+   "safety_line_ok": true,
+   "opening_ok": true,
+   "quoted_on_emergency": null,
+   "wer": [
+    7,
+    7
+   ],
+   "cost_micro_usd": 0
+  }
+ ]
+}

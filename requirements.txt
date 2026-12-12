@@ -1,0 +1,14 @@
+# Runtime dependencies (mock model, no speech models). Pinned with ~= (patch updates only); Dependabot proposes the rest.
+# The Stage 12 gateway copy (src/aiplatform) needs fastapi, pydantic, opentelemetry and anthropic (imported, never
+# called without a key and an approved cap).
+fastapi~=0.165.0
+pydantic~=2.14.4
+uvicorn~=0.55.0
+# opentelemetry-api 1.46.0 broke FastAPI 0.165.1's request telemetry (found in Stage 14, Actions run 47406694432).
+opentelemetry-api~=1.45.3
+opentelemetry-sdk~=1.45.3
+anthropic~=2.17.0
+numpy~=2.5.5
+# Stage 1 keyword search (copied retrieve.py / ingest.py). rank-bm25 Apache 2.0, pypdf BSD-3-Clause (docs/licenses.md).
+rank-bm25==0.2.2
+pypdf~=6.21

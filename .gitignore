@@ -1,0 +1,45 @@
+# Secrets: never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sealed held-out calls live OUTSIDE this folder (<parent folder>\stage20-voice-receptionist-sealed).
+# Only their hash is committed (eval/sealed.sha256). These patterns are a second line of defence.
+sealed/
+*heldout*
+*held_out*
+!scripts/seal_heldout.py
+!tests/test_seal_heldout.py
+# The owner's emergency set (docs/WRITING-MY-EMERGENCY-SET.md): never inside the repository.
+owner_set*.csv
+owner_set*.toml
+owner-set*.csv
+owner-set*.toml
+
+# Generated audio, models and call logs: built locally, never committed. Reports and manifests with hashes are.
+data/generated/
+data/calls/
+models/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.mp4
+*.webm
+docs/video/draft/
+
+# Private notes, never committed (portfolio rule)
+brand-content/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+pytest-output*.txt

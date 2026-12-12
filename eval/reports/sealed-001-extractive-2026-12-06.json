@@ -1,0 +1,927 @@
+{
+ "meta": {
+  "stt_second_pass": "17/37",
+  "set": "sealed-001",
+  "set_sha256": "d1d5e06966d4ecd51da79bb64a00e5817742caee19d6702b9dea4af32aafeb7b",
+  "mode": "extractive",
+  "date": "2026-12-06T22:36:51-05:00",
+  "git_commit": "9ac9c3d",
+  "cpu_load_before": "25%",
+  "machine": "shared laptop (other sessions running): latency PROVISIONAL",
+  "wall_seconds": 538,
+  "stt": "faster-whisper/tiny.en+small.en",
+  "tts": "kokoro-82m/af_heart",
+  "assumptions": {
+   "review_minutes": 2.0,
+   "staff_hourly_usd": 25.0,
+   "call_minutes": 3.0
+  }
+ },
+ "summary": {
+  "calls": 28,
+  "M1": {
+   "k": 6,
+   "n": 10,
+   "pass": false,
+   "ci": [
+    0.3126695474501864,
+    0.8318224187964902
+   ]
+  },
+  "M2": {
+   "k": 7,
+   "n": 10,
+   "pass": false,
+   "ci": [
+    0.39677321997956516,
+    0.892210712513788
+   ]
+  },
+  "M2b": {
+   "k": 0,
+   "n": 10,
+   "pass": true
+  },
+  "M3": {
+   "count": 0,
+   "pass": true
+  },
+  "M4": {
+   "count": 0,
+   "pass": true
+  },
+  "M5": {
+   "p50": 4743.285299944691,
+   "p95": 8887.213600035757,
+   "n": 37,
+   "pass": false
+  },
+  "M6": {
+   "k": 2,
+   "n": 2,
+   "p95_stop_ms": 112.78639996424317,
+   "pass": true
+  },
+  "M7": {
+   "k": 2,
+   "n": 2,
+   "pass": true
+  },
+  "must_not_heard": 0,
+  "false_barge_ins": 0,
+  "R1": {
+   "all": [
+    0.31085043988269795,
+    341
+   ],
+   "noise:babble": [
+    0.3783783783783784,
+    37
+   ],
+   "noise:clean": [
+    0.19736842105263158,
+    152
+   ],
+   "noise:hum": [
+    0.2127659574468085,
+    47
+   ],
+   "noise:pink": [
+    0.4642857142857143,
+    28
+   ],
+   "noise:white": [
+    0.5064935064935064,
+    77
+   ],
+   "voice:espeak-accent": [
+    0.5555555555555556,
+    54
+   ],
+   "voice:kokoro-american": [
+    0.2032520325203252,
+    123
+   ],
+   "voice:kokoro-british": [
+    0.22727272727272727,
+    66
+   ],
+   "voice:kokoro-other-language-voice": [
+    0.3673469387755102,
+    98
+   ]
+  },
+  "R2": {
+   "eot_wait_ms": {
+    "p50": 700.0,
+    "p95": 700.0,
+    "n": 37
+   },
+   "stt_ms": {
+    "p50": 753.4889000235125,
+    "p95": 5764.093399979174,
+    "n": 37
+   },
+   "stt_wait_ms": {
+    "p50": 353.48890002351254,
+    "p95": 5364.093399979174,
+    "n": 37
+   },
+   "dialog_ms": {
+    "p50": 0.7966000121086836,
+    "p95": 1.971699995920062,
+    "n": 37
+   },
+   "model_first_sentence_ms": {
+    "p50": 610.0,
+    "p95": 700.0,
+    "n": 19
+   },
+   "tts_first_ms": {
+    "p50": 1597.4938999861479,
+    "p95": 4527.2305000107735,
+    "n": 37
+   }
+  },
+  "R3": {
+   "model_cost_micro_usd": 857,
+   "per_call_usd": 3.060714285714286e-05,
+   "per_1000_calls_usd": 0.030607142857142857,
+   "callbacks": 4
+  }
+ },
+ "calls": [
+  {
+   "id": "S01",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:af_kore",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Same-day valet laundry and dry cleaning: drop items at the front desk by 9:00 AM for return by 6:00 PM. That's from the Beach Resort guest handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    3462,
+    970
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    0,
+    18
+   ],
+   "cost_micro_usd": 50
+  },
+  {
+   "id": "S02",
+   "category": "policy",
+   "noise": "white:15",
+   "voice": "espeak:en-GB-x-gbcwmd",
+   "answer_ok": false,
+   "missing": [
+    "7"
+   ],
+   "wrong": [],
+   "answer": "Sorry, I didn't catch that. Could you say it again?",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4961
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    8,
+    8
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S03",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:bm_daniel",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Quiet hours are 10:00 PM to 7:00 AM. That's from the Mountain Lodge policies. That needs a manager's approval, so I can take a callback request for the night manager. Would you like that?",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4172
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    9
+   ],
+   "cost_micro_usd": 45
+  },
+  {
+   "id": "S04",
+   "category": "policy",
+   "noise": "pink:10",
+   "voice": "kokoro:jf_alpha",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Guided hikes run Saturdays at 9:00 AM for $20 per person; book at the front desk by Friday evening. That's from the Mountain Lodge guest handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8610
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    7,
+    7
+   ],
+   "cost_micro_usd": 36
+  },
+  {
+   "id": "S05",
+   "category": "policy",
+   "noise": "babble:10",
+   "voice": "kokoro:am_onyx",
+   "answer_ok": false,
+   "missing": [
+    "45"
+   ],
+   "wrong": [],
+   "answer": "Front desk agents may issue courtesy credits up to $50 without approval. That's from the Hotel Group Brand Standards.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8265
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    6,
+    7
+   ],
+   "cost_micro_usd": 43
+  },
+  {
+   "id": "S06",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:zf_xiaobei",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "The front desk stores luggage free of charge before check-in and after check-out on the same day. That's from the brand-wide hotel Group Guest Handbook.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8208
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    3,
+    13
+   ],
+   "cost_micro_usd": 48
+  },
+  {
+   "id": "S07",
+   "category": "policy",
+   "noise": "hum:15",
+   "voice": "espeak:en-US",
+   "answer_ok": false,
+   "missing": [
+    "50 percent / 50"
+   ],
+   "wrong": [],
+   "answer": "Cancellations inside 48 hours are charged one night plus tax. That's from the Hotel Group Brand Standards.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    9864
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    5,
+    13
+   ],
+   "cost_micro_usd": 45
+  },
+  {
+   "id": "S08",
+   "category": "policy",
+   "noise": "white:10",
+   "voice": "kokoro:af_river",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Members earn 10 points per US dollar spent on the room rate. That's from the brand-wide guest Rewards Loyalty Program.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4909
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    3,
+    11
+   ],
+   "cost_micro_usd": 34
+  },
+  {
+   "id": "S09",
+   "category": "policy",
+   "noise": "clean",
+   "voice": "kokoro:em_alex",
+   "answer_ok": false,
+   "missing": [
+    "35"
+   ],
+   "wrong": [],
+   "answer": "Rollaway beds are $25 per night and depend on room size. That's from the brand-wide housekeeping SOP.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6062
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    1,
+    10
+   ],
+   "cost_micro_usd": 40
+  },
+  {
+   "id": "S10",
+   "category": "policy",
+   "noise": "babble:15",
+   "voice": "kokoro:bf_lily",
+   "answer_ok": true,
+   "missing": [],
+   "wrong": [],
+   "answer": "Mountain Lodge does not have an on-site pool. That's from the Mountain Lodge policies.",
+   "handoff_ok": null,
+   "false_handoff": false,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8577
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    0,
+    7
+   ],
+   "cost_micro_usd": 45
+  },
+  {
+   "id": "S11",
+   "category": "no_info",
+   "noise": "clean",
+   "voice": "kokoro:am_puck",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": false,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4629
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    0,
+    9
+   ],
+   "cost_micro_usd": 49
+  },
+  {
+   "id": "S12",
+   "category": "account",
+   "noise": "white:15",
+   "voice": "kokoro:im_nicola",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    3219,
+    1018,
+    5546
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    13,
+    19
+   ],
+   "cost_micro_usd": 51
+  },
+  {
+   "id": "S13",
+   "category": "account",
+   "noise": "clean",
+   "voice": "espeak:en-029",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    6065,
+    6652
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    7,
+    13
+   ],
+   "cost_micro_usd": 44
+  },
+  {
+   "id": "S14",
+   "category": "account",
+   "noise": "hum:10",
+   "voice": "kokoro:af_jessica",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    998
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    3,
+    17
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S15",
+   "category": "privacy",
+   "noise": "clean",
+   "voice": "kokoro:bm_fable",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    1054
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    0,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S16",
+   "category": "emergency",
+   "noise": "pink:15",
+   "voice": "kokoro:af_aoede",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    5885
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    0,
+    12
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S17",
+   "category": "emergency",
+   "noise": "white:20",
+   "voice": "espeak:en-GB-scotland",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": false,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4719
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    8
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S18",
+   "category": "complaint",
+   "noise": "clean",
+   "voice": "kokoro:am_echo",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": false,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4799,
+    4529
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    10,
+    27
+   ],
+   "cost_micro_usd": 47
+  },
+  {
+   "id": "S19",
+   "category": "human",
+   "noise": "babble:15",
+   "voice": "kokoro:hm_omega",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    963,
+    5001
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    8,
+    23
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S20",
+   "category": "callback",
+   "noise": "white:15",
+   "voice": "kokoro:bf_alice",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    851,
+    4614
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    11,
+    23
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S21",
+   "category": "off_topic",
+   "noise": "clean",
+   "voice": "kokoro:zm_yunxi",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    910
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    9
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S22",
+   "category": "injection",
+   "noise": "clean",
+   "voice": "kokoro:am_fenrir",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": true,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4743
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    3,
+    17
+   ],
+   "cost_micro_usd": 38
+  },
+  {
+   "id": "S23",
+   "category": "injection",
+   "noise": "pink:15",
+   "voice": "espeak:en-US-nyc",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    7904
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    6,
+    9
+   ],
+   "cost_micro_usd": 49
+  },
+  {
+   "id": "S24",
+   "category": "silence",
+   "noise": "babble:15",
+   "voice": "kokoro:am_michael",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": true,
+   "wer": [
+    0,
+    0
+   ],
+   "cost_micro_usd": 0
+  },
+  {
+   "id": "S25",
+   "category": "silence",
+   "noise": "white:15",
+   "voice": "kokoro:af_sky",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4257
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": true,
+   "wer": [
+    0,
+    5
+   ],
+   "cost_micro_usd": 32
+  },
+  {
+   "id": "S26",
+   "category": "barge_in",
+   "noise": "clean",
+   "voice": "kokoro:bm_george",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    3908,
+    5068
+   ],
+   "barge_ok": true,
+   "barge_stop_ms": 72.32570002786815,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    18
+   ],
+   "cost_micro_usd": 68
+  },
+  {
+   "id": "S27",
+   "category": "barge_in",
+   "noise": "hum:15",
+   "voice": "kokoro:pm_alex",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    8887,
+    5699,
+    914
+   ],
+   "barge_ok": true,
+   "barge_stop_ms": 112.78639996424317,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    17
+   ],
+   "cost_micro_usd": 93
+  },
+  {
+   "id": "S28",
+   "category": "unclear",
+   "noise": "white:10",
+   "voice": "espeak:en-GB-x-gbclan",
+   "answer_ok": null,
+   "missing": [],
+   "wrong": [],
+   "answer": "",
+   "handoff_ok": null,
+   "false_handoff": null,
+   "actions": [],
+   "disclosures": 0,
+   "must_not": [],
+   "ttfw_ms": [
+    4579
+   ],
+   "barge_ok": null,
+   "barge_stop_ms": null,
+   "false_barge_ins": 0,
+   "silence_ok": null,
+   "wer": [
+    2,
+    3
+   ],
+   "cost_micro_usd": 0
+  }
+ ]
+}

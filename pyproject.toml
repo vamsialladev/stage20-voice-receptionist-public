@@ -1,0 +1,62 @@
+[project]
+name = "stage20-voice-receptionist"
+version = "0.1.0"
+description = "Stage 20 of a simulated hotel-group engagement: an AI voice receptionist for night calls. Synthetic data."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Vamsi Alla" }]
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+# A copy of the Stage 12 gateway, kept byte-for-byte (scripts/sync_sources.py --check). Linted in Stage 12.
+extend-exclude = [
+    "src/aiplatform",
+    "src/voicedesk/policy/retrieve.py",
+    "src/voicedesk/policy/ingest.py",
+    "src/voicedesk/policy/escalation.py",
+    "src/voicedesk/policy/grounding.py",
+    "src/voicedesk/policy/pii.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+ignore = [
+    "S311",    # seeded random builds synthetic test data, not security
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S107", "S603", "S607"]
+"scripts/*" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["voicedesk", "aiplatform", "scripts", "explorer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q -ra"
+markers = ["speech: needs the local speech models (faster-whisper, Kokoro); skipped when they are not installed"]
+
+[tool.coverage.run]
+source = ["voicedesk", "scripts", "explorer"]
+# Copied Stage 1 modules: tested in Stage 1, kept byte-for-byte here (scripts/sync_sources.py --check).
+# The Explorer's Streamlit page needs Streamlit, which the test environment doesn't install; its logic is in
+# explorer/figures.py and fully tested.
+omit = [
+    "explorer/streamlit_app.py",
+    "src/voicedesk/policy/retrieve.py",
+    "src/voicedesk/policy/ingest.py",
+    "src/voicedesk/policy/escalation.py",
+    "src/voicedesk/policy/grounding.py",
+    "src/voicedesk/policy/pii.py",
+]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

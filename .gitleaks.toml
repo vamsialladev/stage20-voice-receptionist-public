@@ -1,0 +1,13 @@
+# gitleaks configuration: the default rules, plus one narrow allowlist.
+[extend]
+useDefault = true
+
+# src/voicedesk/SOURCES.json records the SHA-256 of every copied file. The generic-api-key rule reads a file name
+# followed by a 64-character hex hash as a key. Only a 64-hex-character match inside that one file is allowed;
+# anything else in it is still reported.
+[[allowlists]]
+description = "SHA-256 hashes of copied files"
+condition = "AND"
+paths = ['''^src/voicedesk/SOURCES\.json$''']
+regexTarget = "match"
+regexes = ['''"[0-9a-f]{64}"$''', '''[0-9a-f]{64}''']

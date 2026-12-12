@@ -1,0 +1,8 @@
+# Local speech models (licences in docs/licenses.md). Installed on the laptop for the speech eval and the demo; not in CI.
+-r requirements.txt
+faster-whisper~=1.2.1
+# PyAV 19.0.0 removed av.open(metadata_errors=...), which faster-whisper 1.2.1 still passes (found in Stage 14).
+av~=18.1
+kokoro-onnx~=0.6.1
+onnxruntime~=1.32.0
+soundfile~=0.14.0
