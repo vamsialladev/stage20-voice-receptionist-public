@@ -121,6 +121,21 @@ def test_owner_set_result_is_reported_as_scored() -> None:
         assert "1 of 30" in text, f"{path.name} must show the E4 miss"
 
 
+AUTHORSHIP = "drafted with a separate AI chat"
+OLD_AUTHORSHIP = re.compile(r"owner-written|owner wrote|owner's own set|I wrote the final set|format check only", re.I)
+
+
+def test_owner_set_authorship_label_is_the_corrected_one() -> None:
+    """Decision 28: the owner's set was drafted with a separate AI chat and reviewed by the owner. Every public
+    wording says so, with the blind-spot caveat, and none still calls it owner-written."""
+    public = [*documents_with_banner(), ROOT / "explorer" / "streamlit_app.py", ROOT / "docs" / "VIDEO_SCRIPT.md"]
+    for path in public:
+        text = " ".join(path.read_text(encoding="utf-8").split())
+        assert not OLD_AUTHORSHIP.search(text), f"{path.name} still has the old authorship wording"
+        assert AUTHORSHIP in text, f"{path.name} must give the corrected authorship label"
+        assert "blind spots" in text, f"{path.name} must give the AI-drafted-set caveat"
+
+
 def test_video_script_is_first_person() -> None:
     text = (ROOT / "docs" / "VIDEO_SCRIPT.md").read_text(encoding="utf-8")
     spoken = "\n".join(line for line in text.splitlines() if line.startswith(">"))

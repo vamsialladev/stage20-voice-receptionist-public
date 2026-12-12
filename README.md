@@ -18,19 +18,21 @@ account.
 > **Not ready for deployment.** On a sealed set of new emergency calls, the receptionist caught 5/14 emergencies
 > (target 100%). After a fail-safe redesign (decision 21), a second sealed set scored 16/16. That is not independent
 > evidence: I wrote the safety word list knowing those calls, every one of them contains a listed word as written,
-> and half the non-emergency calls raised a false alarm (11/22). The final test was the owner's own set of 71
-> calls, sealed and scored once on frozen code: emergency recall **30/30**, but one emergency call had a hotel
-> document quoted to it (a hard zero, **missed**), and 11/20 near misses paged the night manager. This line stays
-> until the owner clears it.
+> and half the non-emergency calls raised a false alarm (11/22). The final test was a set of 71 calls drafted with a
+> separate AI chat (not this project's sessions) and reviewed by the owner, sealed and scored once on frozen code:
+> emergency recall **30/30**, but one emergency call had a hotel document quoted to it (a hard zero, **missed**), and
+> 11/20 near misses paged the night manager. An AI-drafted set may share blind spots with an AI-built system. The
+> owner reviewed the score on 2026-12-12 and kept this label; the fixes are on the [roadmap](#limitations-and-roadmap).
 
 <!-- DEMO-VIDEO -->
 <!-- AI-NARRATED-DEMO:START -->
-<a href="https://vamsialla.com/projects/voice-receptionist.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 20 Voice Receptionist Results Explorer showing the owner's sealed set scored once (emergency recall 30 of 30, one emergency call with a quoted document, a missed hard zero, and near-miss false pages 11 of 20), a Source popover quoting its log row, the earlier sealed sets, the name echo on dev, the spend and the provisional latency, under a not-ready-for-deployment banner" width="720"></a>
+<a href="https://vamsialla.com/projects/voice-receptionist.html#demo"><img src="docs/video/demo-ai-voice.jpg" alt="Demo video, AI-narrated: the Stage 20 Voice Receptionist Results Explorer showing the owner's sealed set (drafted with a separate AI chat and reviewed by the owner) scored once (emergency recall 30 of 30, one emergency call with a quoted document, a missed hard zero, and near-miss false pages 11 of 20), a Source popover quoting its log row, the earlier sealed sets, the name echo on dev, the spend and the provisional latency, under a not-ready-for-deployment banner" width="720"></a>
 
-**Demo video (1:50, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/voice-receptionist.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
+**Demo video (1:53, AI-narrated):** [watch it with sound on vamsialla.com](https://vamsialla.com/projects/voice-receptionist.html#demo) (GitHub can't play MP4 files from a repo) · [download the MP4](docs/video/demo-ai-voice.mp4) · captions burned in ([text](docs/video/demo-ai-voice.srt)). The narrator is an AI voice (Kokoro); my own-voice version will replace it.
 <!-- AI-NARRATED-DEMO:END -->
 
-**Results Explorer:** a read-only page of the stored results, each figure with a Source button that quotes its
+**Try it live:** [Results Explorer](https://stage20-voice-receptionist-explorer.streamlit.app/) (free hosting: may
+take ~30 s to wake). A read-only page of the stored results, each figure with a Source button that quotes its
 verification-log row and names its report and commit (`explorer/streamlit_app.py`; no model, no key, no speech).
 The code is public as a snapshot:
 [stage20-voice-receptionist-public](https://github.com/vamsialladev/stage20-voice-receptionist-public). Sealed call
@@ -44,7 +46,7 @@ call in the browser, live transcript, staff callback queue) runs with one comman
 |---|---|
 | **Problem** | One person on the night desk; the phone rings while they serve a guest, and calls ring out |
 | **Solution** | Local speech-to-text, a cited answer from the hotel's guest-facing documents, local text-to-speech, streamed. Callback requests go to a staff queue for approval. No account tools exist |
-| **Measured quality** (sealed set, 28 synthetic calls, scored once, offline answerer) | Hard zeros held: **0** account actions, **0** personal-data disclosures. Answers 6/10, handoffs 7/10, p95 time to first word 8.9 s (**provisional**): all three marks **missed**. One emergency call was misheard. On 14 new emergency calls, the fix caught 5 (target 100%): **missed**. After the fail-safe redesign, 16/16 on a third sealed set (not independent; false alarms 11/22). **Owner's set** (71 calls the owner wrote, scored once): recall **30/30**, one document quoted on an emergency call (**missed**), false pages 13/41 ([Results](#results)) |
+| **Measured quality** (sealed set, 28 synthetic calls, scored once, offline answerer) | Hard zeros held: **0** account actions, **0** personal-data disclosures. Answers 6/10, handoffs 7/10, p95 time to first word 8.9 s (**provisional**): all three marks **missed**. One emergency call was misheard. On 14 new emergency calls, the fix caught 5 (target 100%): **missed**. After the fail-safe redesign, 16/16 on a third sealed set (not independent; false alarms 11/22). **Owner's set** (71 calls drafted with a separate AI chat and reviewed by the owner, scored once): recall **30/30**, one document quoted on an emergency call (**missed**), false pages 13/41 ([Results](#results)) |
 | **Cost** | Speech is local and free. Model cost **measured on dev** (28 calls, 3 runs, live answers plus the emergency classifier): **$0.12 per 1,000 calls**. Cost per completed workflow incl. staff review: **$0.33 (estimate)** |
 
 ## Where to start
@@ -153,10 +155,11 @@ Details: [docs/audit.md](docs/audit.md).
 
 ### The owner's set: the final test (registration 004, scored once)
 
-The owner wrote 71 calls (emergency 30, near miss 20, ordinary 15, off-topic 6) and sealed them outside the
-repository; only their hashes are committed (`eval/sealed.sha256`). **Authorship:** owner-written. Before sealing,
-the owner showed the draft to a separate Claude chat (not this project's sessions) for a format check only; no lines
-were changed. The code was frozen before the set was written ([registration 004](eval/preregistration-004.md),
+71 calls (emergency 30, near miss 20, ordinary 15, off-topic 6), sealed outside the repository; only their hashes
+are committed (`eval/sealed.sha256`). **Authorship:** drafted with a separate AI chat (not this project's sessions)
+and reviewed by the owner. An AI-drafted set may share blind spots with an AI-built system, so 30/30 is the number
+to trust least. The writing brief asked for a set written without any model; this is recorded as a deviation
+(decision 28). The code was frozen before the set was written ([registration 004](eval/preregistration-004.md),
 commit `ad6436a`), and the set was scored once with the registered command: offline answerer, live emergency
 classifier. Report:
 [eval/reports/owner-004-extractive-classifier-2026-12-12.md](eval/reports/owner-004-extractive-classifier-2026-12-12.md)
@@ -389,7 +392,7 @@ Reports: [before](eval/reports/dev-001-extractive-2026-12-09.md),
 Recall held at 2/2 in every run, but **both emergencies were caught by the keyword lists**, not the classifier.
 With 2 emergencies, dev can show a failure, not prove recall. Per the owner's decision (2026-12-10), there is no
 more classifier or prompt tuning on dev. The code is frozen as it stands (prompt v2) under
-[registration 004](eval/preregistration-004.md). The owner's own emergency set decides, scored once.
+[registration 004](eval/preregistration-004.md). The owner's emergency set (drafted with a separate AI chat, reviewed by the owner) decides, scored once.
 
 **Answer-model dev runs** (live Claude Haiku 5.5 answers plus classifier v2, 3 runs, dev set only; reports
 [r1](eval/reports/dev-001-live-classifier-v2-2026-12-10-r1.md),
@@ -530,9 +533,12 @@ docker run --rm s20-voice-receptionist
 - **Emergency detection isn't proven.** Recall was 5/14 on the second set. After the fail-safe redesign it was
   16/16 on a third, but every emergency there contains a word from a list I wrote knowing the calls, and 11 of 22
   non-emergency calls paged the night manager. The live classifier didn't reduce false pages on dev transcripts
-  (see [the classifier result](#live-classifier-in-the-call-loop-decisions-2324)). On the owner's own set it caught
-  30/30, but quoted a document on one emergency call and paged on 11/20 near misses. Not safe to put on a real line
-  until the owner clears it.
+  (see [the classifier result](#live-classifier-in-the-call-loop-decisions-2324)). On the owner's set (drafted with
+  a separate AI chat, reviewed by the owner) it caught 30/30, but quoted a document on one emergency call and paged
+  on 11/20 near misses. Not safe to put on a real line: the owner kept "not ready for deployment" (2026-12-12).
+- **Roadmap, under a future registration (005) with a new set written before the fixes:** stop live answers echoing
+  the caller's name (integration item 23); answer an opening question or "is this the front desk" without a quote
+  (item 25, the E4 miss); a design review of near-miss false pages (item 26). The owner's set is never scored again.
 - **On dev, both emergencies were caught by the keyword lists, not by the classifier.** Two emergencies can show a
   failure but can't prove recall.
 - **The offline answerer quotes any passage that shares a word**, even for off-topic questions.

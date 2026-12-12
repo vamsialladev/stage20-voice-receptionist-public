@@ -30,75 +30,72 @@ It caught thirty of thirty emergencies.
 The page says it plainly: not ready for deployment.
 
 8
-00:00:32,703 --> 00:00:36,287
-I wrote the final set myself: seventy-one calls, sealed,
+00:00:32,703 --> 00:00:38,634
+The final set has seventy-one calls, drafted with a separate AI chat
+and reviewed by me,
 
 9
-00:00:37,137 --> 00:00:39,910
-and scored once on code frozen before I wrote it.
+00:00:39,484 --> 00:00:43,302
+then sealed, and scored once on code frozen before it was written.
 
 10
-00:00:40,760 --> 00:00:44,238
-Before sealing, a separate Claude chat checked the format only.
+00:00:44,152 --> 00:00:48,590
+An AI-drafted set may share blind spots with an AI-built system.
 
 11
-00:00:45,088 --> 00:00:46,453
-No lines changed.
-
-12
-00:00:48,047 --> 00:00:52,100
+00:00:50,188 --> 00:00:54,241
 Every figure has a Source button that quotes its log row word for
 word.
 
-13
-00:00:53,504 --> 00:00:57,109
+12
+00:00:55,645 --> 00:00:59,250
 One emergency call had a hotel document quoted to it.
 
-14
-00:00:57,959 --> 00:01:02,098
+13
+00:01:00,100 --> 00:01:04,239
 Its opening question was misheard, and treated as a policy question,
 
-15
-00:01:02,948 --> 00:01:04,740
+14
+00:01:05,089 --> 00:01:06,881
 before the caller said what was wrong.
 
-16
-00:01:05,590 --> 00:01:07,894
+15
+00:01:07,731 --> 00:01:10,035
 That breaks a hard zero, so it's a miss.
 
-17
-00:01:08,504 --> 00:01:12,195
+16
+00:01:10,645 --> 00:01:14,336
 Near misses paged the night manager eleven times out of twenty.
 
-18
-00:01:13,045 --> 00:01:17,503
+17
+00:01:15,186 --> 00:01:19,644
 That's above the thirty percent line I registered, so the design needs
 a review.
 
-19
-00:01:18,913 --> 00:01:22,710
+18
+00:01:21,055 --> 00:01:24,852
 The earlier sets were written by the AI assistant I build with.
 
-20
-00:01:23,560 --> 00:01:27,443
+19
+00:01:25,702 --> 00:01:29,585
 After the first fix, it caught only five of fourteen emergencies.
 
-21
-00:01:28,854 --> 00:01:32,865
+20
+00:01:30,996 --> 00:01:35,007
 On dev, the live answer model once echoed a caller's first name.
 
-22
-00:01:33,715 --> 00:01:36,637
+21
+00:01:35,857 --> 00:01:38,779
 That fix comes next, under a new registration.
 
-23
-00:01:38,045 --> 00:01:40,477
-Scoring my set cost less than half a cent.
+22
+00:01:40,187 --> 00:01:43,046
+Scoring the final set cost less than half a cent.
 
-24
-00:01:41,327 --> 00:01:45,444
+23
+00:01:43,896 --> 00:01:48,013
 Latency is provisional, and the time to first word missed its mark.
 
-25
-00:01:46,861 --> 00:01:50,061
+24
+00:01:49,424 --> 00:01:52,624
 Every figure, its source, and the code are linked below.
