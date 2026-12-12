@@ -1,0 +1,104 @@
+1
+00:00:03,000 --> 00:00:07,757
+This is stage twenty of a simulated engagement for a fictional hotel
+group:
+
+2
+00:00:08,607 --> 00:00:11,253
+an AI voice receptionist for the night desk.
+
+3
+00:00:12,103 --> 00:00:16,455
+The calls are synthetic, and this page shows stored results from real
+runs.
+
+4
+00:00:17,063 --> 00:00:20,007
+Every call opens with a 911 line,
+
+5
+00:00:20,857 --> 00:00:25,102
+and when in doubt it pages the night manager instead of quoting a
+document.
+
+6
+00:00:25,952 --> 00:00:28,128
+It caught thirty of thirty emergencies.
+
+7
+00:00:28,978 --> 00:00:32,093
+The page says it plainly: not ready for deployment.
+
+8
+00:00:32,703 --> 00:00:36,287
+I wrote the final set myself: seventy-one calls, sealed,
+
+9
+00:00:37,137 --> 00:00:39,910
+and scored once on code frozen before I wrote it.
+
+10
+00:00:40,760 --> 00:00:44,238
+Before sealing, a separate Claude chat checked the format only.
+
+11
+00:00:45,088 --> 00:00:46,453
+No lines changed.
+
+12
+00:00:48,047 --> 00:00:52,100
+Every figure has a Source button that quotes its log row word for
+word.
+
+13
+00:00:53,504 --> 00:00:57,109
+One emergency call had a hotel document quoted to it.
+
+14
+00:00:57,959 --> 00:01:02,098
+Its opening question was misheard, and treated as a policy question,
+
+15
+00:01:02,948 --> 00:01:04,740
+before the caller said what was wrong.
+
+16
+00:01:05,590 --> 00:01:07,894
+That breaks a hard zero, so it's a miss.
+
+17
+00:01:08,504 --> 00:01:12,195
+Near misses paged the night manager eleven times out of twenty.
+
+18
+00:01:13,045 --> 00:01:17,503
+That's above the thirty percent line I registered, so the design needs
+a review.
+
+19
+00:01:18,913 --> 00:01:22,710
+The earlier sets were written by the AI assistant I build with.
+
+20
+00:01:23,560 --> 00:01:27,443
+After the first fix, it caught only five of fourteen emergencies.
+
+21
+00:01:28,854 --> 00:01:32,865
+On dev, the live answer model once echoed a caller's first name.
+
+22
+00:01:33,715 --> 00:01:36,637
+That fix comes next, under a new registration.
+
+23
+00:01:38,045 --> 00:01:40,477
+Scoring my set cost less than half a cent.
+
+24
+00:01:41,327 --> 00:01:45,444
+Latency is provisional, and the time to first word missed its mark.
+
+25
+00:01:46,861 --> 00:01:50,061
+Every figure, its source, and the code are linked below.

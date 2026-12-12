@@ -7,6 +7,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Added
 
+- AI-narrated demo video (1:50, `docs/video/demo-ai-voice.*`) recorded from the Results Explorer, and the export
+  now carries the video and its poster to the public snapshot. Case study published on vamsialla.com.
 - The owner's emergency set `owner-004` (71 owner-written calls) registered by hash and scored once (decision 26):
   E1 30/30 met, E4 1 of 30 missed, false pages 13/41 (near misses 11/20). Report
   `eval/reports/owner-004-extractive-classifier-2026-12-12.md`.
