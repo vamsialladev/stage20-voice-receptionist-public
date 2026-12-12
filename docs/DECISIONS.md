@@ -584,9 +584,9 @@
 ## 26. The owner's set, scored once: recall met, one hard zero missed, near-miss false pages over the review line
 
 - **Context:** registration 004 froze the code (`ad6436a`) for one score on a set the assistant didn't write. The
-  owner wrote 71 calls (emergency 30, near miss 20, ordinary 15, off-topic 6) and sealed them on 2026-12-12. Before
-  sealing, the owner showed the draft to a separate Claude chat (not this project's sessions) for a format check
-  only; no lines were changed. The hashes went into `eval/sealed.sha256` in their own PR (#23), merged on green.
+  set has 71 calls (emergency 30, near miss 20, ordinary 15, off-topic 6), sealed on 2026-12-12. It was drafted
+  with a separate AI chat (not this project's sessions) and reviewed by the owner (corrected 2026-12-12, decision
+  28; first recorded as owner-written with a format-only check). The hashes went into `eval/sealed.sha256` in their own PR (#23), merged on green.
 - **Decision:** score it once with the registered command, on mains, with no other stage's job on the laptop, and
   report it as measured. No change is tested against this set again (registration 004).
 - **Result** (`eval/reports/owner-004-extractive-classifier-2026-12-12.md`, commit `fcd787c`, which has the frozen
@@ -630,3 +630,26 @@
 - **Result:** 11 export tests and 12 Explorer tests; the dry export scan found 0 hits after two fixes (the
   workspace path rule, and an exemption for one seal-script test whose made-up ID predates the owner's set). The
   Explorer renders under Streamlit's AppTest with no exceptions.
+
+## 28. Authorship correction: the owner's set was AI-drafted and owner-reviewed (a deviation); the label stays
+
+- **Context:** after publishing, the owner corrected the authorship (2026-12-12): the set was drafted with a
+  separate AI chat (not this project's sessions) and reviewed by the owner. It had been recorded as owner-written,
+  with a format-only check by a separate chat. The writing brief (`docs/WRITING-MY-EMERGENCY-SET.md`, rules 2 and 3)
+  asked for a set written with no model and shown to no chat before sealing.
+- **Decision:**
+  - Record it as a deviation, the way Stage 14 recorded its AI-drafted set. The score stands as measured: the set
+    can't be scored again (registration 004), and a second set would be a new registration.
+  - Every public wording (README, Explorer, case study, video) uses the label "drafted with a separate AI chat and
+    reviewed by the owner" and the caveat "an AI-drafted set may share blind spots with an AI-built system". Older
+    verification-log rows stay as written, with a correction row.
+  - The pinned files (registration 004: `scripts/seal_owner_set.py`, `eval/preregistration-004.md` and the rest) are
+    not edited; their wording described the plan.
+  - Owner decisions the same day: keep "not ready for deployment"; integration items 23, 25 and 26 go on the roadmap
+    under a future registration (005) with a new set written before the fixes; the Explorer is hosted at
+    https://stage20-voice-receptionist-explorer.streamlit.app/ and linked as "Try it live".
+- **Trade-off:** the final verdict now rests on a set that is independent of this project's sessions but not of AI
+  drafting, so 30/30 is weaker evidence than an owner-written or staff-written set would be. The misses (E4, near
+  misses 11/20) are unaffected: a weaker set can still show a failure.
+- **Result:** the label and caveat appear in the README, the Explorer, the case study and a re-recorded video;
+  verification-log row 51.

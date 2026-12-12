@@ -7,9 +7,15 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Added
 
+- "Try it live" link to the hosted Results Explorer (https://stage20-voice-receptionist-explorer.streamlit.app/);
+  the link check reads its Streamlit status API instead of the app's root.
+- Decision 28: the owner's set was drafted with a separate AI chat and reviewed by the owner (a deviation from the
+  writing brief). The label and the blind-spot caveat replace "owner-written" in the README, the Explorer, the
+  case-study draft and the re-recorded video (1:53); a test fails on the old wording.
 - AI-narrated demo video (1:50, `docs/video/demo-ai-voice.*`) recorded from the Results Explorer, and the export
   now carries the video and its poster to the public snapshot. Case study published on vamsialla.com.
-- The owner's emergency set `owner-004` (71 owner-written calls) registered by hash and scored once (decision 26):
+- The owner's emergency set `owner-004` (71 calls, drafted with a separate AI chat and reviewed by the owner)
+  registered by hash and scored once (decision 26):
   E1 30/30 met, E4 1 of 30 missed, false pages 13/41 (near misses 11/20). Report
   `eval/reports/owner-004-extractive-classifier-2026-12-12.md`.
 - Registration 004 (`eval/preregistration-004.md`): code frozen at `ad6436a` (classifier `s20-clf-v2`), 55 files
@@ -85,6 +91,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ### Fixed
 
+- `scripts/export_public.py` places the snapshot note right after the title when the file has CRLF line endings
+  (a CRLF working copy put it lower down), with a test.
 - The safety-signal pattern for "break in" matched "breakfast in(cluded)" and paged staff on a breakfast question
   (decision 24).
 - An empty model answer left the caller in silence; it now gets the "no information" reply (decision 20).

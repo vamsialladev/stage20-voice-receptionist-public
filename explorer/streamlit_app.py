@@ -38,10 +38,11 @@ GROUP_NAMES = {
     "cost": "Cost and latency",
 }
 HONEST = (
-    "- **Not ready for deployment.** The owner keeps this label until they clear it; meeting a mark is evidence, "
+    "- **Not ready for deployment.** The owner reviewed the score and kept this label; meeting a mark is evidence, "
     "not a clearance.\n"
-    "- **The owner wrote the final set**, and sealed it before it was scored. Before sealing, the draft was shown to "
-    "a separate Claude chat (not this project's sessions) for a format check only; no lines were changed.\n"
+    "- **The final set was drafted with a separate AI chat** (not this project's sessions) **and reviewed by the "
+    "owner**, then sealed before it was scored. An AI-drafted set may share blind spots with an AI-built system, so "
+    "30/30 is the number to trust least.\n"
     "- **Calls are simulated:** synthetic voices and added noise stream 20 ms frames into the same pipeline a phone "
     "line would use. There is no real phone line in this stage.\n"
     "- **Latency is provisional:** measured on a shared laptop, not a free machine.\n"
@@ -87,7 +88,7 @@ def group_tab(figures: list[fx.Figure], group: str) -> None:
 
 
 def overview_tab(figures: list[fx.Figure]) -> None:
-    st.error("**Not ready for deployment.** This label stays until the owner clears it.")
+    st.error("**Not ready for deployment.** The owner reviewed the score and kept this label.")
     lookup = fx.by_id(figures)
     columns = st.columns(len(OVERVIEW))
     for column, (figure_id, short) in zip(columns, OVERVIEW.items(), strict=True):
@@ -100,8 +101,8 @@ def overview_tab(figures: list[fx.Figure]) -> None:
         "**What this shows.** A voice receptionist for a small hotel's night desk: it answers public policy "
         "questions and names the source, takes callback requests that staff approve, and has no account tools at "
         "all. Every call opens with a 911 line, and when in doubt it pages the night manager instead of quoting a "
-        "document. The final test is a set of 71 calls the owner wrote and sealed, scored once on code frozen "
-        "before the set was written."
+        "document. The final test is a set of 71 calls, drafted with a separate AI chat and reviewed by the owner, "
+        "then sealed and scored once on code frozen before the set was written."
     )
     st.markdown("**Read these before the numbers.**")
     st.markdown(HONEST)
@@ -155,7 +156,8 @@ def main() -> None:
         overview_tab(figures)
     with tabs[1]:
         st.caption(
-            "71 calls the owner wrote and sealed (emergency 30, near miss 20, ordinary 15, off-topic 6), scored once "
+            "71 calls drafted with a separate AI chat and reviewed by the owner, then sealed (emergency 30, near miss "
+            "20, ordinary 15, off-topic 6), scored once "
             "with the registered command on code frozen at commit ad6436a (registration 004). Published as its hash "
             "and these aggregates only."
         )

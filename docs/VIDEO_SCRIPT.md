@@ -85,17 +85,17 @@ Every caller line above was sent through the console before recording. Results a
 
 ## AI narration (used in docs/video/demo-ai-voice.mp4)
 
-Until I record my own voice, the demo video (1:50) is narrated by an AI voice (Kokoro `af_heart`, local) and labelled "AI-narrated" on screen and here. It was recorded from a local run of the Stage 20 Results Explorer (the commit on main) with Playwright; the captions are the narration, timed to the voice. `/` marks a pause.
+Until I record my own voice, the demo video (1:53) is narrated by an AI voice (Kokoro `af_heart`, local) and labelled "AI-narrated" on screen and here. It was recorded from a local run of the Stage 20 Results Explorer (the commit on main) with Playwright; the captions are the narration, timed to the voice. `/` marks a pause.
 
 | Step | Narration |
 |---|---|
 | intro | This is stage twenty of a simulated engagement for a fictional hotel group: / an AI voice receptionist for the night desk. / The calls are synthetic, and this page shows stored results from real runs. |
 | overview | Every call opens with a 911 line, / and when in doubt it pages the night manager instead of quoting a document. / It caught thirty of thirty emergencies. / The page says it plainly: not ready for deployment. |
-| labels | I wrote the final set myself: seventy-one calls, sealed, / and scored once on code frozen before I wrote it. / Before sealing, a separate Claude chat checked the format only. No lines changed. |
+| labels | The final set has seventy-one calls, drafted with a separate AI chat and reviewed by me, / then sealed, and scored once on code frozen before it was written. / An AI-drafted set may share blind spots with an AI-built system. |
 | source | Every figure has a Source button that quotes its log row word for word. |
 | e4 | One emergency call had a hotel document quoted to it. / Its opening question was misheard, and treated as a policy question, / before the caller said what was wrong. / That breaks a hard zero, so it's a miss. |
 | false_pages | Near misses paged the night manager eleven times out of twenty. / That's above the thirty percent line I registered, so the design needs a review. |
 | earlier | The earlier sets were written by the AI assistant I build with. / After the first fix, it caught only five of fourteen emergencies. |
 | classifier | On dev, the live answer model once echoed a caller's first name. / That fix comes next, under a new registration. |
-| cost | Scoring my set cost less than half a cent. / Latency is provisional, and the time to first word missed its mark. |
+| cost | Scoring the final set cost less than half a cent. / Latency is provisional, and the time to first word missed its mark. |
 | close | Every figure, its source, and the code are linked below. |
